@@ -41,9 +41,7 @@ export default function Home() {
             {/* Left: Text content */}
             <div className="pt-20 lg:pt-0">
               <div className="reveal delay-100">
-                <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#f5a623]/10 text-[#f5a623] text-xs font-bold uppercase tracking-widest mb-6 border border-[#f5a623]/20 backdrop-blur-sm">
-                  <Sparkles size={14} /> The Book
-                </span>
+                
               </div>
 
               <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl xl:text-[4.5rem] font-extrabold leading-[1.05] mb-6 reveal delay-200">
