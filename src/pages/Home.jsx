@@ -66,22 +66,22 @@ export default function Home() {
             </div>
 
             {/* Right: Book + Author image */}
-            <div className="relative flex justify-center lg:justify-end reveal-scale">
-              <div className="relative">
+            <div className="relative flex justify-center lg:justify-end reveal-scale mt-6 lg:mt-0">
+              <div className="relative max-w-full">
                 <div className="relative z-10">
                   <div className="absolute -inset-4 bg-[#f5a623]/10 rounded-[28px] blur-xl" />
-                  <img src={authorPhoto} alt="Author" className="relative w-[340px] h-[420px] object-cover rounded-[24px] shadow-2xl shadow-black/50 border border-white/10" />
-                  <div className="absolute -bottom-3 left-6 right-6 bg-gradient-to-t from-black/90 via-black/60 to-transparent rounded-b-[24px] p-4 pt-10">
-                    <span className="font-display text-xl text-white italic drop-shadow-lg">Adam Of Dadam</span>
+                  <img src={authorPhoto} alt="Author" className="relative w-[280px] sm:w-[340px] h-[360px] sm:h-[420px] object-cover rounded-[24px] shadow-2xl shadow-black/50 border border-white/10" />
+                  <div className="absolute -bottom-3 left-4 sm:left-6 right-4 sm:right-6 bg-gradient-to-t from-black/90 via-black/60 to-transparent rounded-b-[24px] p-4 pt-10">
+                    <span className="font-display text-lg sm:text-xl text-white italic drop-shadow-lg">Adam Of Dadam</span>
                   </div>
                 </div>
-                <div className="absolute -bottom-10 -left-20 z-20 float-animation">
+                <div className="absolute -bottom-6 sm:-bottom-10 -left-4 sm:-left-20 z-20 float-animation">
                   <div className="relative">
                     <div className="absolute -inset-2 bg-[#f5a623]/20 rounded-xl blur-lg" />
-                    <img src={bookHero} alt="Commander Adam" className="relative w-[180px] rounded-xl shadow-2xl shadow-black/60 border-2 border-white/10" />
+                    <img src={bookHero} alt="Commander Adam" className="relative w-[130px] sm:w-[180px] rounded-xl shadow-2xl shadow-black/60 border-2 border-white/10" />
                   </div>
                 </div>
-                <div className="absolute -top-6 -right-6 z-20 text-4xl opacity-40 float-animation" style={{ transform: 'rotate(-30deg)' }}>🚀</div>
+                <div className="absolute -top-6 -right-4 sm:-right-6 z-20 text-3xl sm:text-4xl opacity-40 float-animation" style={{ transform: 'rotate(-30deg)' }}>🚀</div>
               </div>
             </div>
           </div>

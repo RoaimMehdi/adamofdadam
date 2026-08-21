@@ -5,7 +5,7 @@ import authorPhotoSrc from '../assets/images/author-photo.jpg';
 import bookHeroSrc from '../assets/images/book-hero.png';
 
 /* ─────────────────────────────────────────────────────────
-   JustMarriedBooth-Exact Loading Architecture
+   JustMarriedBooth-Exact Loading Architecture (Ultra Responsive)
    ✦ 0ms Instant Load (Zero Blank Screen Delay)
    ✦ Centered Progress Track & Expanding Gold Fill
    ✦ Gliding Saturn Planet Icon moving along the track line
@@ -114,29 +114,29 @@ export default function LoadingScreen({ onComplete }) {
       <canvas ref={canvasRef} className="absolute inset-0 pointer-events-none z-0" />
 
       {/* Atmospheric Ambient Glow Blobs */}
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full bg-[#f5a623]/10 blur-[100px] pointer-events-none" />
-      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 rounded-full bg-[#4da6ff]/10 blur-[100px] pointer-events-none" />
+      <div className="absolute top-1/4 left-1/4 w-72 sm:w-96 h-72 sm:h-96 rounded-full bg-[#f5a623]/10 blur-[100px] pointer-events-none" />
+      <div className="absolute bottom-1/4 right-1/4 w-72 sm:w-96 h-72 sm:h-96 rounded-full bg-[#4da6ff]/10 blur-[100px] pointer-events-none" />
 
       {/* Header: Logo + EST 2024 */}
-      <div className="absolute top-6 left-6 sm:top-8 sm:left-12 z-20 flex items-center gap-3">
-        <img src={logoSrc} alt="Adam of Dadam" className="h-9 sm:h-12 w-auto drop-shadow-[0_0_20px_rgba(245,166,35,0.35)]" />
+      <div className="absolute top-5 left-5 sm:top-8 sm:left-12 z-20 flex items-center gap-3">
+        <img src={logoSrc} alt="Adam of Dadam" className="h-8 sm:h-12 w-auto drop-shadow-[0_0_20px_rgba(245,166,35,0.35)]" />
       </div>
 
-      <div className="absolute top-6 right-6 sm:top-8 sm:right-12 z-20 font-mono text-[10px] sm:text-xs tracking-[0.35em] text-white/40 uppercase">
+      <div className="absolute top-6 right-5 sm:top-8 sm:right-12 z-20 font-mono text-[9px] sm:text-xs tracking-[0.35em] text-white/40 uppercase">
         EST. 2024
       </div>
 
       {/* ─────────────────────────────────────────────────────────────
-         JUST MARRIED BOOTH EXACT LAYOUT STRUCTURE
+         JUST MARRIED BOOTH EXACT LAYOUT STRUCTURE (Fully Responsive)
          • Percentage above the track line
          • Track line centered with expanding fill
          • Animated Saturn gliding along the track
          • "Loading..." below the left side of the track line
       ───────────────────────────────────────────────────────────── */}
-      <div className="relative z-20 w-full max-w-[764px] px-6 sm:px-10 flex flex-col">
+      <div className="relative z-20 w-full max-w-[764px] px-5 sm:px-10 flex flex-col">
         {/* Percentage Number (Above Track Line) */}
-        <div className="flex items-baseline justify-start mb-3">
-          <span className="font-serif font-extrabold text-white text-5xl sm:text-7xl md:text-[54px] leading-none drop-shadow-[0_2px_15px_rgba(0,0,0,0.8)] tracking-tight">
+        <div className="flex items-baseline justify-start mb-2 sm:mb-3">
+          <span className="font-serif font-extrabold text-white text-4xl sm:text-7xl md:text-[54px] leading-none drop-shadow-[0_2px_15px_rgba(0,0,0,0.8)] tracking-tight">
             {progress}%
           </span>
         </div>
@@ -154,33 +154,33 @@ export default function LoadingScreen({ onComplete }) {
             className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 transition-all duration-75 ease-linear pointer-events-none"
             style={{ left: `${progress}%` }}
           >
-            <div className="relative w-12 h-12 flex items-center justify-center animate-spin-slow">
+            <div className="relative w-9 sm:w-12 h-9 sm:h-12 flex items-center justify-center animate-spin-slow">
               {/* Saturn Glow */}
               <div className="absolute inset-0 rounded-full bg-[#f5a623]/30 blur-md" />
               {/* Saturn Body */}
-              <div className="w-6 h-6 rounded-full bg-gradient-to-br from-[#f9d06a] via-[#e8a020] to-[#5c3008] shadow-[inset_-3px_-2px_8px_rgba(0,0,0,0.7)]" />
+              <div className="w-4 sm:w-6 h-4 sm:h-6 rounded-full bg-gradient-to-br from-[#f9d06a] via-[#e8a020] to-[#5c3008] shadow-[inset_-3px_-2px_8px_rgba(0,0,0,0.7)]" />
               {/* Saturn 3D Ring */}
-              <div className="absolute w-10 h-3 border-2 border-[#f5a623] rounded-full [transform:rotateX(72deg)_rotateY(-15deg)] shadow-[0_0_8px_rgba(245,166,35,0.8)]" />
+              <div className="absolute w-7 sm:w-10 h-2 sm:h-3 border-2 border-[#f5a623] rounded-full [transform:rotateX(72deg)_rotateY(-15deg)] shadow-[0_0_8px_rgba(245,166,35,0.8)]" />
             </div>
           </div>
         </div>
 
         {/* Loading Label (Below Left Side of Track Line) */}
-        <div className="flex items-center justify-between mt-4">
-          <span className="font-serif text-lg sm:text-xl text-white/70 tracking-wider">
+        <div className="flex items-center justify-between mt-3 sm:mt-4 flex-wrap gap-2">
+          <span className="font-serif text-base sm:text-xl text-white/70 tracking-wider">
             Loading...
           </span>
-          <span className="font-mono text-xs text-[#f5a623]/80 tracking-widest uppercase">
+          <span className="font-mono text-[10px] sm:text-xs text-[#f5a623]/80 tracking-widest uppercase">
             Stories That Ignite Dreams
           </span>
         </div>
       </div>
 
       {/* Decorative Space Corner Saturn */}
-      <div className="absolute bottom-8 right-8 hidden sm:block opacity-40 pointer-events-none z-10">
-        <div className="relative w-32 h-32 float-animation">
+      <div className="absolute bottom-6 right-6 hidden md:block opacity-40 pointer-events-none z-10">
+        <div className="relative w-28 h-28 float-animation">
           <div className="absolute inset-0 rounded-full bg-gradient-to-br from-[#f9d06a] via-[#e8a020] to-[#5c3008] shadow-[0_0_30px_rgba(245,166,35,0.3)]" />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-44 h-10 border-2 border-[#f5a623]/50 rounded-full [transform:translate(-50%,-50%)_rotateX(70deg)]" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-40 h-8 border-2 border-[#f5a623]/50 rounded-full [transform:translate(-50%,-50%)_rotateX(70deg)]" />
         </div>
       </div>
     </div>
