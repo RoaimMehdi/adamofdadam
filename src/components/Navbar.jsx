@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, ChevronDown, ShoppingCart } from 'lucide-react';
+import { Menu, X, ChevronDown, ShoppingCart, Sparkles } from 'lucide-react';
 import logo from '../assets/images/logo.png';
 
 const navItems = [
@@ -24,7 +24,7 @@ const navItems = [
   { label: 'Contact', path: '/contact' },
 ];
 
-export default function Navbar() {
+export default function Navbar({ onOpenStoryWindow }) {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [openDropdown, setOpenDropdown] = useState(null);
@@ -104,11 +104,25 @@ export default function Navbar() {
             ))}
           </div>
 
-          {/* CTA Button */}
-          <Link to="/shop" id="nav-shop-btn" className="nav-cta btn-gold px-6 py-2.5 text-[13px] uppercase tracking-widest">
-            <ShoppingCart size={15} />
-            Shop
-          </Link>
+          {/* Action CTAs */}
+          <div className="flex items-center gap-2.5">
+            {/* Story Window Button */}
+            <button
+              onClick={onOpenStoryWindow}
+              id="nav-story-window-btn"
+              className="hidden lg:flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-[#f5a623]/40 text-[#f5a623] text-xs font-bold uppercase tracking-wider transition-all duration-300 hover:scale-105 shadow-[0_0_15px_rgba(245,166,35,0.15)]"
+              title="Open Story Within A Window Portal"
+            >
+              <Sparkles size={14} className="animate-pulse" />
+              Story Window
+            </button>
+
+            {/* CTA Button */}
+            <Link to="/shop" id="nav-shop-btn" className="nav-cta btn-gold px-5 py-2.5 text-[13px] uppercase tracking-widest">
+              <ShoppingCart size={15} />
+              Shop
+            </Link>
+          </div>
 
           {/* Mobile hamburger */}
           <button
@@ -150,15 +164,27 @@ export default function Navbar() {
               )}
             </div>
           ))}
+
+          <button
+            onClick={() => {
+              setIsOpen(false);
+              if (onOpenStoryWindow) onOpenStoryWindow();
+            }}
+            className="flex items-center justify-center gap-2 bg-white/10 border border-[#f5a623]/40 text-[#f5a623] font-bold px-6 py-3 rounded-xl text-sm uppercase tracking-widest mt-4"
+          >
+            <Sparkles size={16} /> Story Window Portal
+          </button>
+
           <Link
             to="/shop"
-            className="btn-gold px-6 py-3 text-sm uppercase tracking-widest mt-4 justify-center"
+            className="btn-gold px-6 py-3 text-sm uppercase tracking-widest mt-2 justify-center"
             onClick={() => setIsOpen(false)}
           >
             <ShoppingCart size={15} /> Shop
           </Link>
         </div>
       </div>
+
 
       <style>{`
         .nav-root {

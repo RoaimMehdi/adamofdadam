@@ -1,10 +1,12 @@
 import { Outlet, useLocation } from 'react-router-dom';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import Navbar from './Navbar';
 import Footer from './Footer';
+import StoryWindowModal from './StoryWindowModal';
 
 export default function Layout() {
   const { pathname } = useLocation();
+  const [isStoryWindowOpen, setIsStoryWindowOpen] = useState(false);
 
   // Scroll to top on route change
   useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
@@ -35,9 +37,14 @@ export default function Layout() {
 
   return (
     <div className="grain-overlay min-h-screen flex flex-col" style={{ background: '#0b1a30' }}>
-      <Navbar />
+      <Navbar onOpenStoryWindow={() => setIsStoryWindowOpen(true)} />
       <main className="flex-1"><Outlet /></main>
       <Footer />
+      <StoryWindowModal
+        isOpen={isStoryWindowOpen}
+        onClose={() => setIsStoryWindowOpen(false)}
+      />
     </div>
   );
 }
+
