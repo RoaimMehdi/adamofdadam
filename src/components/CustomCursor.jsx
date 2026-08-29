@@ -30,26 +30,44 @@ export default function CustomCursor() {
       { r: 255, g: 215, b: 120 },  // Light Amber
       { r: 255, g: 240, b: 210 },  // Soft Warm Smoke
       { r: 77,  g: 166, b: 255 },  // Cosmic Blue Hint
+      { r: 255, g: 180, b: 80 },   // Deep Amber
     ];
 
     const createSmokeParticle = (x, y, isBurst = false) => {
       const colorObj = colors[Math.floor(Math.random() * colors.length)];
       const angle = Math.random() * Math.PI * 2;
-      const speed = isBurst ? Math.random() * 3.5 + 1.8 : Math.random() * 1.2 + 0.4;
+      const speed = isBurst ? Math.random() * 4.0 + 2.0 : Math.random() * 1.4 + 0.5;
       
+      // Billowy Smoke Cloud Puff
       particles.push({
-        x: x + (Math.random() - 0.5) * 12,
-        y: y + (Math.random() - 0.5) * 12,
+        type: 'smoke',
+        x: x + (Math.random() - 0.5) * 14,
+        y: y + (Math.random() - 0.5) * 14,
         vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed - (isBurst ? 0 : 0.6), // Billow upwards
-        size: isBurst ? Math.random() * 18 + 14 : Math.random() * 16 + 10,
-        maxSize: isBurst ? Math.random() * 65 + 45 : Math.random() * 55 + 35,
-        opacity: isBurst ? 0.75 : Math.random() * 0.45 + 0.3,
-        decay: Math.random() * 0.01 + 0.006,
+        vy: Math.sin(angle) * speed - (isBurst ? 0 : 0.7), // Float upwards
+        size: isBurst ? Math.random() * 22 + 16 : Math.random() * 18 + 12,
+        maxSize: isBurst ? Math.random() * 75 + 50 : Math.random() * 65 + 40,
+        opacity: isBurst ? 0.8 : Math.random() * 0.5 + 0.35,
+        decay: Math.random() * 0.009 + 0.005,
         rotation: Math.random() * Math.PI * 2,
-        rotSpeed: (Math.random() - 0.5) * 0.05,
+        rotSpeed: (Math.random() - 0.5) * 0.06,
         color: colorObj,
       });
+
+      // Cosmic Stardust Sparkle
+      if (Math.random() > 0.3 || isBurst) {
+        particles.push({
+          type: 'sparkle',
+          x: x + (Math.random() - 0.5) * 10,
+          y: y + (Math.random() - 0.5) * 10,
+          vx: (Math.random() - 0.5) * (isBurst ? 4 : 1.5),
+          vy: (Math.random() - 0.5) * (isBurst ? 4 : 1.5),
+          size: Math.random() * 2.5 + 1.0,
+          opacity: 1.0,
+          decay: Math.random() * 0.02 + 0.015,
+          color: colorObj,
+        });
+      }
     };
 
     let lastPos = { x: -100, y: -100 };
@@ -60,7 +78,7 @@ export default function CustomCursor() {
       const dist = Math.hypot(e.clientX - lastPos.x, e.clientY - lastPos.y);
       if (dist > 2) {
         // Emit billowy smoke clouds on cursor move
-        const numParticles = Math.min(6, Math.floor(dist / 4) + 2);
+        const numParticles = Math.min(8, Math.floor(dist / 3) + 2);
         for (let i = 0; i < numParticles; i++) {
           createSmokeParticle(e.clientX, e.clientY);
         }
@@ -69,7 +87,7 @@ export default function CustomCursor() {
     };
 
     const onClick = (e) => {
-      for (let i = 0; i < 22; i++) {
+      for (let i = 0; i < 28; i++) {
         createSmokeParticle(e.clientX, e.clientY, true);
       }
     };
@@ -108,40 +126,52 @@ export default function CustomCursor() {
         const p = particles[i];
         p.x += p.vx;
         p.y += p.vy;
-        p.vx *= 0.96; // Drag
-        p.vy *= 0.96;
-        p.size += (p.maxSize - p.size) * 0.06; // Smooth billow expansion
+        p.vx *= 0.95; // Drag
+        p.vy *= 0.95;
         p.opacity -= p.decay;
-        p.rotation += p.rotSpeed;
 
-        if (p.opacity <= 0 || p.size <= 0) {
+        if (p.opacity <= 0) {
           particles.splice(i, 1);
           continue;
         }
 
-        ctx.save();
-        ctx.translate(p.x, p.y);
-        ctx.rotate(p.rotation);
+        if (p.type === 'smoke') {
+          p.size += (p.maxSize - p.size) * 0.07; // Smooth billow expansion
+          p.rotation += p.rotSpeed;
 
-        const grad = ctx.createRadialGradient(0, 0, 0, 0, 0, p.size);
-        const { r, g, b } = p.color;
-        grad.addColorStop(0, `rgba(${r}, ${g}, ${b}, ${p.opacity})`);
-        grad.addColorStop(0.4, `rgba(${r}, ${g}, ${b}, ${p.opacity * 0.5})`);
-        grad.addColorStop(0.8, `rgba(${r}, ${g}, ${b}, ${p.opacity * 0.15})`);
-        grad.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rotation);
 
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.arc(0, 0, p.size, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
+          const grad = ctx.createRadialGradient(0, 0, 0, 0, 0, p.size);
+          const { r, g, b } = p.color;
+          grad.addColorStop(0, `rgba(${r}, ${g}, ${b}, ${p.opacity})`);
+          grad.addColorStop(0.35, `rgba(${r}, ${g}, ${b}, ${p.opacity * 0.55})`);
+          grad.addColorStop(0.75, `rgba(${r}, ${g}, ${b}, ${p.opacity * 0.18})`);
+          grad.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
+
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(0, 0, p.size, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        } else if (p.type === 'sparkle') {
+          // Render Stardust Sparkle
+          const { r, g, b } = p.color;
+          ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${p.opacity})`;
+          ctx.shadowColor = `rgba(${r}, ${g}, ${b}, 0.8)`;
+          ctx.shadowBlur = 6;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
       }
 
       ctx.restore();
 
       // Limit particle count for high FPS
-      if (particles.length > 150) {
-        particles.splice(0, particles.length - 150);
+      if (particles.length > 200) {
+        particles.splice(0, particles.length - 200);
       }
 
       // 2. Render Cursor Ring & Dot
